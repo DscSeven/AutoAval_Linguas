@@ -1,8 +1,8 @@
 // Guarda a app no telemóvel para abrir depressa e funcionar sem rede.
 // As entregas e as datas vêm sempre da internet (nunca da cache).
 // Quando mudar algum ficheiro da app, aumente o número da versão.
-const VERSAO = "autoaval-v3";
-const FICHEIROS = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-180.png"];
+const VERSAO = "autoaval-v4";
+const FICHEIROS = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-180.png", "./exemplo/alemao.json", "./exemplo/ingles.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(FICHEIROS)).then(() => self.skipWaiting()));

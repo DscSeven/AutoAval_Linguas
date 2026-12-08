@@ -416,7 +416,7 @@ const fdia=s=>{const[y,m,d]=String(s).split("-").map(Number);return new Date(y,m
 function rotulo(t){$("send").textContent=t}
 function pintarEstado(){
  const el=$("estado"),ja=ls.get(KEY+"-ok-"+S.per);rotulo(ja?"Entregar outra vez":"Entregar à professora");
- if(!API){el.className="estado fechado";el.innerHTML="App ainda não ligada<span>A professora ainda não ligou a app à folha desta disciplina.</span>";return}
+ if(!API){el.className=S.Q?"estado":"estado fechado";el.innerHTML=S.Q?"Pré-visualização<span>Já podes ver as perguntas e a nota. Entregar ainda não funciona: a professora ainda não ligou a app à folha.</span>":"App ainda não ligada<span>A professora ainda não ligou a app à folha desta disciplina.</span>";return}
  if(!S.Q){return}
  if(S.semRede){el.className="estado";el.innerHTML="Sem ligação<span>Estás a ver as últimas perguntas guardadas. Para entregar precisas de internet.</span>";return}
  const E=S.Q.periodos||[];
@@ -437,7 +437,9 @@ function usar(q,escolher){
  setPer(escolher&&ab>=0?ab+1:S.per);
 }
 function carregar(escolher){
- if(!API){pintarEstado();calc();return}
+ if(!API){ // sem folha ligada: mostra as perguntas de exemplo (só para ver, não grava)
+  fetch("exemplo/"+encodeURIComponent(disc)+".json",{cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()})
+   .then(q=>{q.periodos=[];usar(q,false)}).catch(()=>{pintarEstado();calc()});return}
  fetch(API+(API.includes("?")?"&":"?")+"acao=estado",{cache:"no-store"}).then(r=>r.json()).then(r=>{
   if(!r||!r.ok||!Array.isArray(r.perguntas))throw new Error((r&&r.erro)||"resposta inválida");
   S.semRede=false;ls.set(KEY+"-q",JSON.stringify(r));usar(r,escolher);
